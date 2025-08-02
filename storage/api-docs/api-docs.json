@@ -1,0 +1,629 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Test task API",
+        "version": "1.0"
+    },
+    "paths": {
+        "/api/organizations_in_building/{buildingId}": {
+            "get": {
+                "summary": "Список всех организаций находящихся в конкретном здании",
+                "operationId": "a3623d29a3e6f6f73a43407682f694bb",
+                "parameters": [
+                    {
+                        "name": "buildingId",
+                        "in": "path",
+                        "description": "ID здания",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Список организаций",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Organization"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Failed operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/organizations_by_activity/{activityId}": {
+            "get": {
+                "summary": "Список всех организаций, которые относятся к указанному виду деятельности",
+                "operationId": "6d3668aef8b5e3a41b3db4acee532321",
+                "parameters": [
+                    {
+                        "name": "activityId",
+                        "in": "path",
+                        "description": "ID деятельности",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Список организаций",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Organization"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Failed operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/search_organizations_in_radius": {
+            "post": {
+                "summary": "Список организаций, которые находятся в заданном радиусе",
+                "operationId": "24aa3ca6e7682f66f5e1c12ba642b34e",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SearchOrganizationsInRadiusRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Список организаций",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Organization"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Failed operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/search_organizations_in_rectangle": {
+            "post": {
+                "summary": "Список организаций, которые находятся в прямоугольной области",
+                "operationId": "8b68a4a9f9e7c8a845a76769b92e9bb8",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SearchOrganizationsInRectangleRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Список организаций",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Organization"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Failed operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/search_buildings_in_radius": {
+            "post": {
+                "summary": "Список зданий, которые находятся в заданном радиусе",
+                "operationId": "2dec7c9dd98f9b073b08f774fe5dd3ff",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SearchBuildingsInRadiusRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Список зданий",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Building"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Failed operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/search_buildings_in_rectangle": {
+            "post": {
+                "summary": "Список зданий, которые находятся в прямоугольной области",
+                "operationId": "66a1492640a35b6faebe5eec76acb61b",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SearchBuildingsInRectangleRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Список зданий",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Building"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Failed operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/organization/{organizationId}": {
+            "get": {
+                "summary": "Вывод информации об организации по её идентификатору",
+                "operationId": "d711b505cc1c6393b192c76dd9d53cb5",
+                "parameters": [
+                    {
+                        "name": "organizationId",
+                        "in": "path",
+                        "description": "ID организации",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Организация",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Organization"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Failed operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/search_organizations_by_activity/{activityId}": {
+            "post": {
+                "summary": "Искать организации по виду деятельности",
+                "operationId": "492b8898d87035bd684a466760a475aa",
+                "parameters": [
+                    {
+                        "name": "activityId",
+                        "in": "path",
+                        "description": "ID деятельности",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Список организаций",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Organization"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Failed operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/search_organizations_by_name": {
+            "post": {
+                "summary": "Поиск организации по названию",
+                "operationId": "b72cd1b441c29c804f0ae87ecde3e1ba",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SearchOrganizationsByNameRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Список организаций",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Organization"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Failed operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ErrorResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "ErrorResponse": {
+                "title": "Error response",
+                "properties": {
+                    "message": {
+                        "description": "Error message",
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "Organization": {
+                "properties": {
+                    "id": {
+                        "type": "number"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "building_id": {
+                        "type": "number"
+                    },
+                    "building": {
+                        "$ref": "#/components/schemas/Building"
+                    },
+                    "phones": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Phone"
+                        }
+                    },
+                    "activities": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Activity"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "Building": {
+                "properties": {
+                    "id": {
+                        "type": "number"
+                    },
+                    "address": {
+                        "type": "string"
+                    },
+                    "latitude": {
+                        "type": "number"
+                    },
+                    "longitude": {
+                        "type": "number"
+                    }
+                },
+                "type": "object"
+            },
+            "Phone": {
+                "properties": {
+                    "id": {
+                        "type": "number"
+                    },
+                    "organization_id": {
+                        "type": "number"
+                    },
+                    "phone": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "Activity": {
+                "properties": {
+                    "id": {
+                        "type": "number"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "parent_id": {
+                        "type": "number"
+                    }
+                },
+                "type": "object"
+            },
+            "SearchOrganizationsInRadiusRequest": {
+                "required": [
+                    "radius",
+                    "latitude",
+                    "longitude"
+                ],
+                "properties": {
+                    "radius": {
+                        "description": "Радиус",
+                        "type": "number"
+                    },
+                    "latitude": {
+                        "description": "Широта",
+                        "type": "number"
+                    },
+                    "longitude": {
+                        "description": "Долгота",
+                        "type": "number"
+                    }
+                },
+                "type": "object"
+            },
+            "SearchOrganizationsInRectangleRequest": {
+                "required": [
+                    "min_latitude",
+                    "max_latitude",
+                    "min_longitude",
+                    "max_longitude"
+                ],
+                "properties": {
+                    "min_latitude": {
+                        "description": "Минимальная широта",
+                        "type": "number"
+                    },
+                    "max_latitude": {
+                        "description": "Максимальная Широта",
+                        "type": "number"
+                    },
+                    "min_longitude": {
+                        "description": "Минимальная долгота",
+                        "type": "number"
+                    },
+                    "max_longitude": {
+                        "description": "Максимальная долгота",
+                        "type": "number"
+                    }
+                },
+                "type": "object"
+            },
+            "SearchBuildingsInRadiusRequest": {
+                "required": [
+                    "radius",
+                    "latitude",
+                    "longitude"
+                ],
+                "properties": {
+                    "radius": {
+                        "description": "Радиус",
+                        "type": "number"
+                    },
+                    "latitude": {
+                        "description": "Широта",
+                        "type": "number"
+                    },
+                    "longitude": {
+                        "description": "Долгота",
+                        "type": "number"
+                    }
+                },
+                "type": "object"
+            },
+            "SearchBuildingsInRectangleRequest": {
+                "required": [
+                    "min_latitude",
+                    "max_latitude",
+                    "min_longitude",
+                    "max_longitude"
+                ],
+                "properties": {
+                    "min_latitude": {
+                        "description": "Минимальная широта",
+                        "type": "number"
+                    },
+                    "max_latitude": {
+                        "description": "Максимальная Широта",
+                        "type": "number"
+                    },
+                    "min_longitude": {
+                        "description": "Минимальная долгота",
+                        "type": "number"
+                    },
+                    "max_longitude": {
+                        "description": "Максимальная долгота",
+                        "type": "number"
+                    }
+                },
+                "type": "object"
+            },
+            "SearchOrganizationsByNameRequest": {
+                "required": [
+                    "name"
+                ],
+                "properties": {
+                    "name": {
+                        "description": "Название оргагизации",
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "Auth": {
+                "type": "apiKey",
+                "name": "X-API-KEY",
+                "in": "header"
+            }
+        }
+    }
+}
